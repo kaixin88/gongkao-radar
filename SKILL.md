@@ -1,29 +1,11 @@
 ---
 name: gongkao-radar
-slug: gongkao-radar
-displayName: 考公资料搜索
-version: 1.0.2
-summary: |-
-  把「考公资料在哪找」变成一条能直接用的备考路径：先按你原话粗搜一遍，
-  再认出你要的是哪个科目、哪个模块、哪个阶段，从结果里回捞市面上出现最多的那套体系，
-  用它规划第二轮更准的查询词，两次合并去重，按年份新鲜度和完整度重排，
-  每个阶段只给最该用的那一份。资料、网课、真题、范文、时政都在射程内。
-license: MIT
-category: education
-platforms: WorkBuddy
-tags:
-  - 考公
-  - 公务员考试
-  - 省考
-  - 国考
-  - 事业单位
-  - 行测
-  - 申论
-  - 面试
-  - 时政
-  - 网课
-  - 真题
-description: |-
+display_name: 考公资料搜索
+display_name_en: Civil Service Exam Hub
+version: 1.0.4
+author: kaixin88
+description: 考公资料搜索：按科目和备考阶段检索行测、申论、面试、公基的真题、系统课、专项、时政，给出能照着走的备考路径。
+description_zh: |-
   把「考公资料在哪找」变成一条能照着走的备考路径：跨多个资源站检索公开分享，
   第一次按你原话粗搜，拿到当下供给的全貌；再从这些结果里回捞反复出现的那套体系，
   用它规划第二轮更准的查询词——所以不用你报机构名、报老师名，第二轮自己会找上门。
@@ -31,9 +13,17 @@ description: |-
   行测、申论、面试、公基、职测都认；真题、系统课、专项、讲义、范文、时政都能找；
   视频会标清是全集还是缺第几讲，过时的年份直接不展示。
   越用越懂你：只搜夸克、不要百度，说过一次就记住。
-tools:
-  - read
-  - exec
+description_en: |
+  Civil-service exam material search: retrieve past papers, courses, drills and current-affairs notes by subject and study stage, then return one study path.
+examples_zh:
+  - "行测怎么准备"
+  - "2027国考行测真题"
+  - "有没有申论的系统课全集"
+examples_en:
+  - "How should I start preparing for the aptitude test"
+  - "2027 national exam past papers"
+  - "Any complete essay-writing course"
+allowed-tools: "read, exec"
 ---
 
 # 考公资料搜索
@@ -182,3 +172,14 @@ python scripts/radar.py verify "https://..."           # 验链
 
 来源名、命中数、限流、缓存、验链明细——都别念给用户。
 用户只需要知道：**这个阶段用这一份，为什么是它，还有几条。**
+
+## 静态索引直查（v1.0.4 新增）
+
+宝库搜索默认走**静态索引直查**，不再依赖 Worker API：
+
+- 数据放在 CNB 国内仓库 `kaixinla/baoku-idx`（`/kaixinla/baoku-idx/-/git/raw/main/`），双源竞速（CNB + 线上 Worker），谁快用谁
+- **按需分片**：一次查询只拉 2-8 个倒排桶 + 2-3 个卡片分片，约 60-400KB；不是全量下载
+- 本地缓存 24 小时（~/.cache/baoku-index/），二次查询秒开
+- CNB 不可用时自动回退 `/api/search`，功能不中断
+
+如需强制走旧 API：`export BAOKU_STATIC=0`。
