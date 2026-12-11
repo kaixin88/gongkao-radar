@@ -2,7 +2,7 @@
 name: gongkao-radar
 display_name: 考公资料搜索
 display_name_en: Civil Service Exam Hub
-version: 1.0.5
+version: 1.0.6
 author: kaixin88
 description: 考公资料搜索：按科目和备考阶段检索行测、申论、面试、公基的真题、系统课、专项、时政，给出能照着走的备考路径。
 description_zh: |-
