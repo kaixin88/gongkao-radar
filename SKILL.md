@@ -2,7 +2,7 @@
 name: gongkao-radar
 display_name: 考公资料搜索
 display_name_en: Civil Service Exam Hub
-version: 1.0.6
+version: 1.0.7
 author: kaixin88
 description: 考公资料搜索：按科目和备考阶段检索行测、申论、面试、公基的真题、系统课、专项、时政，给出能照着走的备考路径。
 description_zh: |-
@@ -75,6 +75,11 @@ allowed-tools: "read, exec"
 | 冲刺、考前、押题、最后一个月 | 冲刺 | 时政 / 押题 / 范文 |
 
 用户问"怎么准备"这类方法问题，**不要写一篇攻略**——他要的是能直接打开的料。给路径，一句话带过方法。
+
+
+`gongkao.py` 是本技能的主入口：五槽位、两跳检索、备考路径都由它完成。
+`radar.py` 是底层通用检索后端，覆盖影音、软件、游戏、电子书、课程等类目，也带转存和追更能力；
+本技能只用它的检索部分查考公资料，转存与追更是可选配套，不是默认行为。
 
 ## 三、两段式检索（本技能的核心）
 
